@@ -1,0 +1,406 @@
+<div class="min-h-screen w-full flex flex-col items-center bg-surface-950 text-surface-100 selection:bg-accent-500 selection:text-white">
+
+  <!-- ═══════════════════════════════════════════════
+       Desktop & Tablet Header
+       ═══════════════════════════════════════════════ -->
+  <header class="sticky top-0 z-40 w-full bg-surface-950/85 backdrop-blur-xl border-b border-surface-800/80 transition-all duration-300">
+    <div class="w-full max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+
+      <!-- Logo & Brand -->
+      <a routerLink="/" class="group flex items-center gap-3" id="brand-logo">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary-600 via-accent-500 to-neon-blue p-[2px] shadow-lg shadow-primary-500/20 group-hover:shadow-accent-500/40 transition-all duration-300">
+          <div class="w-full h-full bg-surface-950 rounded-[14px] flex items-center justify-center">
+            <span class="text-xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">✨</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-[Outfit] font-extrabold text-xl md:text-2xl tracking-tight bg-gradient-to-r from-primary-400 via-accent-400 to-neon-blue bg-clip-text text-transparent">
+              AniFriend
+            </span>
+            <span class="hidden sm:inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-500/15 border border-primary-500/30 text-primary-300">
+              MAL & Jikan
+            </span>
+          </div>
+          <p class="hidden md:block text-[11px] text-surface-400 -mt-0.5">เพื่อนคนรักอนิเมะของคุณ</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1.5" id="desktop-nav">
+        <a routerLink="/"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-home">
+          <span>🏠</span>
+          <span>ค้นพบ</span>
+        </a>
+
+        <a routerLink="/rankings"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-rankings">
+          <span>🏆</span>
+          <span>อันดับ</span>
+        </a>
+
+        <a routerLink="/calendar"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-calendar">
+          <span>📅</span>
+          <span>ปฏิทิน</span>
+        </a>
+
+        <a routerLink="/roulette"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-roulette">
+          <span>🎲</span>
+          <span>วงล้อสุ่ม</span>
+        </a>
+
+        <a routerLink="/watchlist"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-watchlist">
+          <span>📋</span>
+          <span>Watchlist</span>
+          @if (watchlist.count() > 0) {
+            <span class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-accent-500 text-white shadow-sm shadow-accent-500/40 animate-fade-in" id="nav-watchlist-count">
+              {{ watchlist.count() }}
+            </span>
+          }
+        </a>
+
+        <a routerLink="/settings"
+           routerLinkActive="bg-primary-600/20 text-primary-300 border-primary-500/40 shadow-sm shadow-primary-500/10"
+           class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-surface-300 hover:text-white hover:bg-surface-800/60 border border-transparent transition-all duration-200"
+           id="nav-settings">
+          <span>🛡️</span>
+          <span>Health Guardian</span>
+        </a>
+      </nav>
+
+      <!-- Right Header Actions (Search Bar & Auth) -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 justify-end flex-shrink-0">
+
+        <!-- Search Bar with Instant Autocomplete (Side by Side with Login/Account) -->
+        <div class="relative" id="header-search-container">
+          <form (submit)="$event.preventDefault(); onSearchSubmit()" class="relative flex items-center">
+            <input [formControl]="searchControl"
+                   (focus)="onSearchFocus()"
+                   (keydown.enter)="onSearchSubmit()"
+                   type="text"
+                   placeholder="ค้นหาอนิเมะ..."
+                   class="w-36 sm:w-56 md:w-64 lg:w-72 pl-9 pr-8 py-2 rounded-full
+                          bg-surface-900/90 border border-surface-700/80 hover:border-primary-500/50
+                          focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:w-48 sm:focus:w-64 md:focus:w-72 lg:focus:w-80
+                          text-xs sm:text-sm text-surface-100 placeholder:text-surface-400
+                          transition-all duration-300 outline-none shadow-inner"
+                   id="header-search-input"
+                   autocomplete="off">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400 text-xs sm:text-sm pointer-events-none">
+              🔍
+            </span>
+            @if (searchControl.value) {
+              <button type="button"
+                      (click)="clearSearch()"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-200 text-xs cursor-pointer p-0.5">
+                ✕
+              </button>
+            }
+          </form>
+
+          <!-- Autocomplete Dropdown -->
+          @if (searchDropdownOpen() && searchResults().length > 0) {
+            <div class="absolute right-0 top-full mt-2 w-72 sm:w-80 md:w-96 rounded-2xl bg-surface-900/95 backdrop-blur-xl border border-surface-700 shadow-2xl shadow-black/80 overflow-hidden z-50 animate-fade-in">
+              <div class="px-3.5 py-2 border-b border-surface-800 flex items-center justify-between text-[11px] text-surface-400 font-medium">
+                <span>ผลการค้นหา</span>
+                <span class="text-[10px] text-primary-400">กด Enter เพื่อดูผลทั้งหมด</span>
+              </div>
+              <div class="max-h-80 overflow-y-auto divide-y divide-surface-800/60">
+                @for (item of searchResults(); track item.mal_id) {
+                  <div (click)="selectSearchResult(item.mal_id)"
+                       class="flex items-center gap-3 p-2.5 hover:bg-surface-800/80 transition-colors cursor-pointer group">
+                    <img [src]="item.images?.webp?.image_url || item.images?.jpg?.image_url"
+                         [alt]="item.title"
+                         class="w-10 h-14 rounded-lg object-cover flex-shrink-0 bg-surface-800 shadow-sm group-hover:ring-1 group-hover:ring-primary-500/50 transition-all">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-xs font-semibold text-surface-200 group-hover:text-primary-300 transition-colors line-clamp-1">
+                        {{ item.title }}
+                      </p>
+                      @if (item.title_english && item.title_english !== item.title) {
+                        <p class="text-[10px] text-surface-400 line-clamp-1 mt-0.5">
+                          {{ item.title_english }}
+                        </p>
+                      }
+                      <div class="flex items-center gap-2 mt-1 text-[10px] text-surface-400">
+                        @if (item.score) {
+                          <span class="text-amber-400 font-bold">★ {{ item.score }}</span>
+                        }
+                        <span>{{ item.type || 'TV' }}</span>
+                        @if (item.episodes) {
+                          <span>{{ item.episodes }} ตอน</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+              <div class="p-2 bg-surface-950/60 border-t border-surface-800 text-center">
+                <button type="button"
+                        (click)="onSearchSubmit()"
+                        class="text-xs text-primary-400 hover:text-primary-300 font-semibold cursor-pointer">
+                  ดูผลการค้นหาทั้งหมด »
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Health Guardian Status Pill -->
+        @if (hg.minutes() > 0) {
+          <a routerLink="/settings"
+             class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-900/90 border border-primary-500/30 text-xs text-surface-300 hover:text-white hover:border-primary-400 transition-all duration-200"
+             title="ประมาณการเวลาดูจากตอนที่คุณมาร์ก"
+             id="header-health-pill">
+            <span class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></span>
+            <span>⏱ {{ hg.minutes() }} นาที</span>
+          </a>
+        }
+
+        <!-- Login Button -->
+        @if (!auth.isLoggedIn()) {
+          <button (click)="handleGoogleLogin()"
+                  class="group relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full cursor-pointer
+                         bg-gradient-to-r from-primary-600 via-accent-500 to-neon-blue
+                         shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/40
+                         active:scale-95 transition-all duration-300 overflow-hidden"
+                  id="google-login-btn">
+            <!-- Shimmer effect on hover -->
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+                        translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700"></div>
+
+            <!-- Google icon circle -->
+            <div class="relative w-6 h-6 flex items-center justify-center rounded-full bg-white/95 shadow-sm flex-shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+            </div>
+
+            <!-- Login text -->
+            <span class="relative text-sm sm:text-base font-bold text-white tracking-wide">
+              Login
+            </span>
+          </button>
+        } @else {
+          <!-- User Profile & Cloud Sync Indicator -->
+          <div class="relative group">
+            <button class="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-2 rounded-2xl bg-surface-900/90 border border-surface-700 hover:border-primary-500/60 shadow-md hover:shadow-lg hover:shadow-primary-500/10 transition-all duration-200 cursor-pointer"
+                    id="user-profile-menu-btn">
+              @if (auth.userProfile()?.photoURL) {
+                <img [src]="auth.userProfile()?.photoURL"
+                     alt="avatar"
+                     referrerpolicy="no-referrer"
+                     class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-500/40">
+              } @else {
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
+                  {{ auth.userProfile()?.displayName?.slice(0, 1) || 'U' }}
+                </div>
+              }
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="text-xs font-bold text-surface-100 max-w-28 truncate leading-tight">
+                  {{ auth.userProfile()?.displayName }}
+                </span>
+                <span class="text-[10px] text-surface-400 flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full" [class]="watchlist.isSyncing() ? 'bg-amber-400 animate-ping' : 'bg-emerald-400'"></span>
+                  {{ watchlist.isSyncing() ? 'กำลังซิงค์...' : 'เชื่อมต่อ Gmail แล้ว' }}
+                </span>
+              </div>
+              <span class="text-[10px] text-surface-500 ml-0.5">▼</span>
+            </button>
+
+            <!-- Dropdown on hover/click -->
+            <div class="absolute right-0 top-full mt-2 w-52 rounded-2xl bg-surface-900/95 backdrop-blur-xl border border-surface-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 p-2 z-50">
+              <div class="px-3 py-2.5 border-b border-surface-800/80">
+                <p class="font-bold text-xs text-surface-100 truncate">{{ auth.userProfile()?.displayName }}</p>
+                <p class="text-[10px] text-surface-400 truncate mt-0.5">{{ auth.userProfile()?.email }}</p>
+              </div>
+              <div class="py-1">
+                <a routerLink="/watchlist" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-surface-300 hover:bg-surface-800 hover:text-white transition-colors">
+                  📋 Watchlist ของฉัน
+                </a>
+                <a routerLink="/settings" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-surface-300 hover:bg-surface-800 hover:text-white transition-colors">
+                  🛡️ Health Guardian
+                </a>
+              </div>
+              <div class="pt-1 border-t border-surface-800/80">
+                <button (click)="handleLogout()" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-error hover:bg-error/15 font-medium transition-colors cursor-pointer">
+                  🚪 ออกจากระบบ
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Quick Settings Icon for Mobile/Tablet -->
+        <a routerLink="/settings"
+           class="lg:hidden p-2 rounded-xl bg-surface-900/80 border border-surface-800 text-surface-300 hover:text-white hover:border-primary-500/40 transition-all"
+           id="mobile-settings-btn"
+           aria-label="Health Guardian">
+          🛡️
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       Main Application Outlet
+       ═══════════════════════════════════════════════ -->
+  <main class="flex-1 w-full max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-10 py-6 md:py-8 pb-28 md:pb-14 flex flex-col items-center">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       Health Guardian Notification Banner
+       ═══════════════════════════════════════════════ -->
+  <app-health-banner></app-health-banner>
+  <app-companion-chat></app-companion-chat>
+
+  <!-- ═══════════════════════════════════════════════
+       Footer with Proper Credits & Disclaimers
+       ═══════════════════════════════════════════════ -->
+  <footer class="w-full border-t border-surface-800/80 bg-surface-950/70 pb-20 md:pb-8 pt-10 text-surface-400 text-sm">
+    <div class="w-full max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-surface-800/60">
+
+        <!-- Info Column -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">✨</span>
+            <span class="font-[Outfit] font-bold text-lg text-surface-100">AniFriend</span>
+          </div>
+          <p class="text-xs text-surface-400 leading-relaxed max-w-sm">
+            เว็บแอปสำหรับคนรักอนิเมะ รวบรวมข้อมูลอนิเมะยอดนิยม อนิเมะประจำซีซั่น ค้นหาช่องทางรับชม จัดการ Watchlist พร้อมเพื่อนเตือนสุขภาพแบบไม่บังคับ
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-surface-300">เมนูด่วน</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li>
+              <a routerLink="/" class="hover:text-primary-300 transition-colors">🌸 ค้นพบอนิเมะประจำซีซั่นนี้</a>
+            </li>
+            <li>
+              <a routerLink="/rankings" class="hover:text-primary-300 transition-colors">🏆 อันดับอนิเมะคะแนนสูงสุด</a>
+            </li>
+            <li>
+              <a routerLink="/calendar" class="hover:text-primary-300 transition-colors">📅 ปฏิทินตอนใหม่ของเรื่องที่ดูอยู่</a>
+            </li>
+            <li>
+              <a routerLink="/watchlist" class="hover:text-primary-300 transition-colors">📋 Watchlist จัดการการรับชม</a>
+            </li>
+            <li>
+              <a routerLink="/search" class="hover:text-primary-300 transition-colors">🔍 ค้นหาอนิเมะแบบ Real-time</a>
+            </li>
+            <li>
+              <a routerLink="/settings" class="hover:text-primary-300 transition-colors">⚙️ ตั้งค่า Health Guardian</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Credits & Disclaimers -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-surface-300">เครดิต & แหล่งข้อมูล</h4>
+          <p class="text-xs text-surface-400 leading-relaxed">
+            📊 ข้อมูลทั้งหมดมาจาก <span class="text-surface-200 font-medium">MyAnimeList & AniList</span> ผ่าน <span class="text-surface-200 font-medium">GraphQL & Jikan REST API v4</span>
+          </p>
+          <p class="text-xs text-surface-500 leading-relaxed">
+            ⚖️ ชื่อเรื่อง เครื่องหมายการค้า และลิขสิทธิ์ทั้งหมดเป็นของเจ้าของแต่ละราย สร้างขึ้นเพื่อการใช้งานส่วนตัวและการศึกษา
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Line -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-surface-500">
+        <div>
+          © 2026 AniFriend · Crafted with ❤️ for Anime Lovers
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-[11px] text-surface-500">🛡️ ข้อมูลอยู่ในเครื่องคุณเท่านั้น (localStorage) · 📱 PWA พร้อมใช้งานออฟไลน์</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       Mobile Bottom Navigation Bar
+       ═══════════════════════════════════════════════ -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-950/90 backdrop-blur-2xl border-t border-surface-800/80 px-2 py-1.5 safe-area-bottom" id="mobile-nav">
+    <div class="flex items-center justify-around h-14">
+
+      <!-- Home -->
+      <a routerLink="/"
+         routerLinkActive="text-primary-400 font-semibold"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="flex flex-col items-center justify-center flex-1 py-1 text-surface-400 transition-colors"
+         id="mobile-nav-home">
+        <span class="text-xl">🏠</span>
+        <span class="text-[10px] mt-0.5">หน้าแรก</span>
+      </a>
+
+      <!-- Rankings -->
+      <a routerLink="/rankings"
+         routerLinkActive="text-primary-400 font-semibold"
+         class="flex flex-col items-center justify-center flex-1 py-1 text-surface-400 transition-colors"
+         id="mobile-nav-rankings">
+        <span class="text-xl">🏆</span>
+        <span class="text-[10px] mt-0.5">อันดับ</span>
+      </a>
+
+      <!-- Calendar -->
+      <a routerLink="/calendar"
+         routerLinkActive="text-primary-400 font-semibold"
+         class="flex flex-col items-center justify-center flex-1 py-1 text-surface-400 transition-colors"
+         id="mobile-nav-calendar">
+        <span class="text-xl">📅</span>
+        <span class="text-[10px] mt-0.5">ปฏิทิน</span>
+      </a>
+
+      <!-- Watchlist -->
+      <a routerLink="/watchlist"
+         routerLinkActive="text-primary-400 font-semibold"
+         class="relative flex flex-col items-center justify-center flex-1 py-1 text-surface-400 transition-colors"
+         id="mobile-nav-watchlist">
+        <div class="relative">
+          <span class="text-xl">📋</span>
+          @if (watchlist.count() > 0) {
+            <span class="absolute -top-1 -right-2 px-1.5 py-0.2 text-[9px] font-bold rounded-full bg-accent-500 text-white shadow-sm" id="mobile-watchlist-badge">
+              {{ watchlist.count() }}
+            </span>
+          }
+        </div>
+        <span class="text-[10px] mt-0.5">Watchlist</span>
+      </a>
+
+      <!-- Roulette -->
+      <a routerLink="/roulette"
+         routerLinkActive="text-primary-400 font-semibold"
+         class="flex flex-col items-center justify-center flex-1 py-1 text-surface-400 transition-colors"
+         id="mobile-nav-roulette">
+        <span class="text-xl">🎲</span>
+        <span class="text-[10px] mt-0.5">วงล้อ</span>
+      </a>
+
+    </div>
+  </nav>
+
+</div>

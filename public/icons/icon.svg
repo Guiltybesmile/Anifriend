@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#db2777" />
+      <stop offset="100%" stop-color="#00d4ff" />
+    </linearGradient>
+    <radialGradient id="inner-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.9" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background rounded rect -->
+  <rect width="512" height="512" rx="128" fill="#020617"/>
+  <rect x="8" y="8" width="496" height="496" rx="120" fill="url(#bg)" opacity="0.8"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#0f172a"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#inner-glow)"/>
+
+  <!-- Sparkle Stars / Anime Sparkle -->
+  <!-- Center large four-point star -->
+  <path d="M256,96 C256,184 184,256 96,256 C184,256 256,328 256,416 C256,328 328,256 416,256 C328,256 256,184 256,96 Z" fill="url(#bg)" />
+
+  <!-- Inner glowing center star -->
+  <path d="M256,160 C256,212 212,256 160,256 C212,256 256,300 256,352 C256,300 300,256 352,256 C300,256 256,212 256,160 Z" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Top-right mini star -->
+  <path d="M380,110 C380,135 360,155 335,155 C360,155 380,175 380,200 C380,175 400,155 425,155 C400,155 380,135 380,110 Z" fill="#00d4ff"/>
+
+  <!-- Bottom-left mini star -->
+  <path d="M130,340 C130,360 115,375 95,375 C115,375 130,390 130,410 C130,390 145,375 165,375 C145,375 130,360 130,340 Z" fill="#ec4899"/>
+</svg>
